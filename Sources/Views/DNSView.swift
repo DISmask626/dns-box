@@ -205,6 +205,7 @@ final class DNSViewModel: ObservableObject {
             cards = []
         }
         let serverLabel = server.label
+        let endpoint = server
         let kind = qtype
         let trace = traceCname
         addInfo("\(auto ? "自动" : "手动")查询：共 \(total) 个域名 · \(serverLabel) · 类型 \(kind)")
@@ -217,7 +218,7 @@ final class DNSViewModel: ObservableObject {
                 let res = await DnsService.query(
                     domain: item.value,
                     type: kind,
-                    server: server,
+                    server: endpoint,
                     traceCname: trace
                 )
                 await self.acceptDns(
@@ -675,7 +676,7 @@ struct DNSView: View {
                 BoxedField("预期解析（可选）") {
                     TextField("例如 vsmlzhno.cn", text: $vm.certExpected)
                         .keyboardType(.URL)
-                        .autocapitalization(.never)
+                        .textInputAutocapitalization(.never)
                         .disableAutocorrection(true)
                         .font(monoFont(14))
                         .fieldBox()

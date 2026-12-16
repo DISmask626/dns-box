@@ -218,7 +218,7 @@ struct CodeEditor: View {
                 .padding(.horizontal, 2)
                 .padding(.vertical, 2)
                 .frame(height: minHeight)
-                .autocapitalization(.never)
+                .textInputAutocapitalization(.never)
                 .disableAutocorrection(true)
         }
         .background(Color.fieldBg)

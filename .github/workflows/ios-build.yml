@@ -38,7 +38,12 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
-            clean build 2>&1 | tee build.log | tail -n 200
+            clean build > build.log 2>&1 || {
+              echo "===== 编译错误摘要 =====";
+              grep -nE "error:|BUILD FAILED|The following build commands failed" -A 3 build.log | head -n 120 || tail -n 80 build.log;
+              exit 1;
+            }
+          echo "BUILD OK"
 
       - name: Upload build log
         if: always()
