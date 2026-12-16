@@ -134,8 +134,8 @@ struct LevelsView: View {
                                     Text(block.title)
                                         .font(.system(size: 13, weight: .semibold))
                                         .foregroundColor(.primaryBlue)
-                                    ForEach(Array(block.names.enumerated()), id: \.offset) { pair in
-                                        Text(pair.element)
+                                    ForEach(block.names.indices, id: \.self) { idx in
+                                        Text(block.names[idx])
                                             .font(monoFont(14))
                                             .foregroundColor(.ink)
                                             .textSelection(.enabled)

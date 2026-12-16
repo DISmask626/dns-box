@@ -663,8 +663,8 @@ struct DNSView: View {
             HStack(alignment: .bottom, spacing: 10) {
                 BoxedField("解析器") {
                     Picker("解析器", selection: $vm.certMode) {
-                        ForEach(DNSViewModel.certModes, id: \.id) { item in
-                            Text(item.label).tag(item.id)
+                        ForEach(DNSViewModel.certModes.indices, id: \.self) { idx in
+                            Text(DNSViewModel.certModes[idx].label).tag(DNSViewModel.certModes[idx].id)
                         }
                     }
                     .pickerStyle(.menu)
